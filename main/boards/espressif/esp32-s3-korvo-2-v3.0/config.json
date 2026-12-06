@@ -10,6 +10,7 @@
                 "camera_vflip": true
             },
             "sdkconfig_append": [
+                "CONFIG_OTA_URL=\"http://47.98.97.226:8003/xiaozhi/ota/\""
             ]
         }
     ]
