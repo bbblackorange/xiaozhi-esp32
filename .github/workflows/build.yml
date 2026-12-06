@@ -27,13 +27,16 @@ jobs:
         name: Select variants based on changes
         shell: bash
         env:
+          KORVO_ONLY: "1"
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           CHANGED_FILE="$RUNNER_TEMP/changed-files.txt"
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "${KORVO_ONLY:-}" == "1" ]]; then
             echo "main/boards/espressif/esp32-s3-korvo-2-v3.0/config.json" > "$CHANGED_FILE"
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            git ls-files > "$CHANGED_FILE"
           elif [[ "$EVENT_NAME" == "pull_request" ]]; then
             # Checkout is the synthetic merge commit. Compare the PR branch
             # from its merge base, excluding unrelated updates on main.
